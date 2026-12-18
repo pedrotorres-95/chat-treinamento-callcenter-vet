@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+indice/
+_fontes/
+conceitos_aprendizados_erros.md
