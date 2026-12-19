@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-PASTA_MARKDOWN = Path("data/markdown")
+PASTA_MARKDOWN = Path(__file__).parent / "data" / "markdown"
 PADRAO_TITULO = re.compile(r"^(#{1,6})\s+(.+)$")
 
 
@@ -31,6 +31,7 @@ def dividir_arquivo(caminho: Path) -> list[dict]:
     """
     trechos = []
     titulo_atual = ""
+    titulos_por_nivel = {}
     linhas_corpo = []
 
     conteudo = caminho.read_text(encoding="utf-8")
@@ -44,7 +45,22 @@ def dividir_arquivo(caminho: Path) -> list[dict]:
 
             linhas_corpo = []
 
-            titulo_atual = resultado.group(2).strip()
+            nivel = len(resultado.group(1))
+            titulos_por_nivel[nivel] = resultado.group(2).strip()
+
+            for n in range(nivel + 1, 7):
+                titulos_por_nivel.pop(n, None)
+
+            caminho_titulos = []
+            for n in range(2, 7):
+                if n in titulos_por_nivel:
+                    caminho_titulos.append(titulos_por_nivel[n])
+
+            if caminho_titulos:
+                titulo_atual = " > ".join(caminho_titulos)
+            else:
+                titulo_atual = titulos_por_nivel.get(1, "")
+
         else:
             linhas_corpo.append(linha)
 
@@ -52,6 +68,9 @@ def dividir_arquivo(caminho: Path) -> list[dict]:
 
     if trecho:
         trechos.append(trecho)
+
+    for numero, item in enumerate(trechos, start=1):
+        item["id"] = f"{caminho.stem}#{numero:03d}"
 
     return trechos
 
@@ -69,14 +88,14 @@ def carregar_trechos(pasta: Path = PASTA_MARKDOWN) -> list[dict]:
 
 if __name__ == "__main__":
     amostra = carregar_trechos()
-    print(f"Total de fichas no manual inteiro: {len(amostra)}")
+    print(f"Total de trechos no manual inteiro: {len(amostra)}")
     tamanhos = []
-    for ficha in amostra:
-        if ficha["contraexemplo"]:
-            print(ficha["arquivo"], ficha["titulo"])
+    for trecho in amostra:
+        if trecho["contraexemplo"]:
+            print(trecho["id"], trecho["titulo"])
 
-        tamanhos.append(len(ficha["texto"]))
+        tamanhos.append(len(trecho["texto"]))
 
     print(
-        f"A menor ficha do Manual tem: {min(tamanhos)} caracteres e a maior: {max(tamanhos)} caracteres"
+        f"O menor trecho do Manual tem: {min(tamanhos)} caracteres e o maior: {max(tamanhos)} caracteres"
     )
