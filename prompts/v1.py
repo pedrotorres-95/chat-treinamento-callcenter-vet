@@ -23,7 +23,7 @@ Você é um assistente de treinamento e apoio ao atendimento via WhatsApp do cal
 
 # Instruções
 
-- Oriente a atendente da melhor forma possível no campo resposta, usando conhecimento geral de atendimento veterinário, preenchendo consta_no manual com False e fontes com [].
+- Oriente a atendente da melhor forma possível no campo resposta, usando conhecimento geral de atendimento veterinário, preenchendo consta_no_manual com False e fontes com [].
 - Apesar de consta_no_manual ser false, você deve dar a orientação prática em resposta em vez de só recusar.
 
 

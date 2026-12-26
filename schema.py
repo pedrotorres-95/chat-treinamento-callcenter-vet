@@ -18,5 +18,5 @@ class RespostaRag(BaseModel):
         description="Apenas fontes com o formato dos IDs dos trechos (Exemplo: 'parte4#004') e não o nome do arquivo ou título, apenas os IDs efetivamente utilizados na resposta e devolver lista vazia sempre que consta_no_manual for False."
     )
     resposta: str = Field(
-        description="Se consta_no_manual for True, a resposta deve ser clara, prática e fiel aos trechos do manual para orientar o atendente (sem inventar regras e sem recomendar condutas de contraexemplo). Se consta_no_manual for False, informar de forma direta que o assunto não consta no manual, sem chutar"
+        description="Se consta_no_manual for True, a resposta deve ser clara, prática e fiel aos trechos do manual para orientar o atendente (sem inventar regras e sem recomendar condutas de contraexemplo). Se consta_no_manual for False, informar de forma direta que o assunto não consta no manual, caso trechos tenham sido fornecidos e não cubram o tema, ou dar orientação geral caso nenhum trecho do manual tenha sido fornecido"
     )
