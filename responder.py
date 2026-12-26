@@ -74,7 +74,7 @@ def responder(
         except (RateLimitError, APIConnectionError, InternalServerError):
             if tentativa == MAX_TENTATIVAS:
                 raise
-                time.sleep(2**tentativa)
+            time.sleep(2**tentativa)
 
     texto_json = resposta_api.choices[0].message.content
 
