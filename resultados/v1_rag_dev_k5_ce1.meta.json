@@ -1,0 +1,11 @@
+{
+  "experimento": "v1_rag_dev_k5_ce1",
+  "versao_prompt": "v1",
+  "modo": "rag",
+  "split": "dev",
+  "top_k": 5,
+  "incluir_contraexemplos": true,
+  "limite_por_tipo": null,
+  "modelo_llm": "openai/gpt-oss-120b",
+  "modelo_embedding": "intfloat/multilingual-e5-small"
+}

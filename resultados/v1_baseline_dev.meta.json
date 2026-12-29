@@ -1,0 +1,11 @@
+{
+  "experimento": "v1_baseline_dev",
+  "versao_prompt": "v1",
+  "modo": "baseline",
+  "split": "dev",
+  "top_k": null,
+  "incluir_contraexemplos": null,
+  "limite_por_tipo": null,
+  "modelo_llm": "openai/gpt-oss-120b",
+  "modelo_embedding": null
+}
